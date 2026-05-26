@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="FinQ — AI Stock Alerts on WhatsApp">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="FinQ">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>FinQ</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #F8F9FC; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    #loading {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 20px; background: #F8F9FC;
+      transition: opacity 0.3s ease;
+    }
+    #loading.hidden { opacity: 0; pointer-events: none; }
+    .logo {
+      width: 72px; height: 72px; border-radius: 20px;
+      background: linear-gradient(135deg, #5395FF, #3B7AFF);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 900; font-size: 24px;
+      letter-spacing: -1px; box-shadow: 0 8px 24px rgba(83,149,255,0.35);
+    }
+    .app-name { font-size: 22px; font-weight: 800; color: #1A1A2E; letter-spacing: -0.5px; }
+    .tagline { font-size: 13px; color: #8E8E93; margin-top: -12px; }
+    .spinner {
+      width: 28px; height: 28px;
+      border: 2.5px solid #E5E7EB;
+      border-top-color: #5395FF;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="logo">FQ</div>
+    <div class="app-name">FinQ</div>
+    <div class="tagline">AI Stock Alerts on WhatsApp</div>
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    // Hide loading screen once Flutter renders first frame
+    window.addEventListener('flutter-first-frame', function () {
+      const el = document.getElementById('loading');
+      if (el) {
+        el.classList.add('hidden');
+        setTimeout(() => el.remove(), 300);
+      }
+    });
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
